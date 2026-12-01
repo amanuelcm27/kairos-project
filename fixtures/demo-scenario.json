@@ -1,0 +1,316 @@
+{
+  "name": "demo-partial-exit-unknown-entry",
+  "startAtMs": 1768487400000,
+  "mode": "LIVE",
+  "contracts": [
+    { "ticker": "KX-DEMO-A", "gameId": "GAME-ALPHA", "label": "Alpha daily" },
+    { "ticker": "KX-DEMO-B", "gameId": "GAME-BETA", "label": "Beta daily" },
+    { "ticker": "KX-DEMO-C", "gameId": "GAME-GAMMA", "label": "Gamma daily" },
+    { "ticker": "KX-DEMO-D", "gameId": "GAME-DELTA", "label": "Delta daily" }
+  ],
+  "adapter": {
+    "defaultBehavior": "auto",
+    "programs": [
+      {
+        "match": { "side": "SELL", "ticker": "KX-DEMO-A" },
+        "fills": [{ "qty": 2, "priceCents": 76, "feeCents": 2 }],
+        "outcome": "TERMINAL"
+      },
+      {
+        "match": { "side": "SELL", "ticker": "KX-DEMO-A" },
+        "fills": [{ "qty": 1, "priceCents": 82, "feeCents": 1 }],
+        "outcome": "TERMINAL"
+      },
+      {
+        "match": { "side": "SELL", "ticker": "KX-DEMO-A" },
+        "fills": [],
+        "outcome": "TERMINAL",
+        "reason": "ZERO_FILL_AFTER_REBOUND"
+      },
+      {
+        "match": { "side": "BUY", "ticker": "KX-DEMO-C" },
+        "fills": [],
+        "outcome": "UNKNOWN",
+        "reason": "SCRIPTED_SUBMISSION_UNKNOWN"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "atMs": 1768487400000,
+      "label": "seed A book",
+      "event": {
+        "type": "book",
+        "id": "BK-A-1",
+        "ticker": "KX-DEMO-A",
+        "seq": 1,
+        "executedAtMs": 1768487400000,
+        "receivedAtMs": 1768487400000,
+        "yesBids": [[79, 10]],
+        "noBids": [[20, 10]]
+      }
+    },
+    {
+      "atMs": 1768487400100,
+      "label": "A low 79 arms",
+      "event": {
+        "type": "trade",
+        "id": "TR-A-1",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "seq": 1,
+        "executedAtMs": 1768487400100,
+        "receivedAtMs": 1768487400100,
+        "priceCents": 79
+      }
+    },
+    {
+      "atMs": 1768487400200,
+      "label": "A crossing buys 6 @80",
+      "event": {
+        "type": "trade",
+        "id": "TR-A-2",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "seq": 2,
+        "executedAtMs": 1768487400200,
+        "receivedAtMs": 1768487400200,
+        "priceCents": 80
+      }
+    },
+    {
+      "atMs": 1768487401000,
+      "label": "A 78 bid triggers stop and partial sell",
+      "event": {
+        "type": "book",
+        "id": "BK-A-2",
+        "ticker": "KX-DEMO-A",
+        "seq": 2,
+        "executedAtMs": 1768487401000,
+        "receivedAtMs": 1768487401000,
+        "yesBids": [[78, 10]],
+        "noBids": [[20, 10]]
+      }
+    },
+    {
+      "atMs": 1768487401500,
+      "label": "A 85 rebound stays latched",
+      "event": {
+        "type": "book",
+        "id": "BK-A-3",
+        "ticker": "KX-DEMO-A",
+        "seq": 3,
+        "executedAtMs": 1768487401500,
+        "receivedAtMs": 1768487401500,
+        "yesBids": [[85, 10]],
+        "noBids": [[20, 10]]
+      }
+    },
+    {
+      "atMs": 1768487403000,
+      "label": "A retry sells 1 @82",
+      "event": {
+        "type": "book",
+        "id": "BK-A-4",
+        "ticker": "KX-DEMO-A",
+        "seq": 4,
+        "executedAtMs": 1768487403000,
+        "receivedAtMs": 1768487403000,
+        "yesBids": [[84, 10]],
+        "noBids": [[20, 10]]
+      }
+    },
+    {
+      "atMs": 1768487403500,
+      "label": "B 81c ask",
+      "event": {
+        "type": "book",
+        "id": "BK-B-1",
+        "ticker": "KX-DEMO-B",
+        "seq": 1,
+        "executedAtMs": 1768487403500,
+        "receivedAtMs": 1768487403500,
+        "yesBids": [[70, 5]],
+        "noBids": [[19, 5]]
+      }
+    },
+    {
+      "atMs": 1768487403600,
+      "label": "B low 79 arms",
+      "event": {
+        "type": "trade",
+        "id": "TR-B-1",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "seq": 1,
+        "executedAtMs": 1768487403600,
+        "receivedAtMs": 1768487403600,
+        "priceCents": 79
+      }
+    },
+    {
+      "atMs": 1768487403700,
+      "label": "B crossing skips on 81c ask",
+      "event": {
+        "type": "trade",
+        "id": "TR-B-2",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "seq": 2,
+        "executedAtMs": 1768487403700,
+        "receivedAtMs": 1768487403700,
+        "priceCents": 80
+      }
+    },
+    {
+      "atMs": 1768487403800,
+      "label": "B cheaper ask arrives",
+      "event": {
+        "type": "book",
+        "id": "BK-B-2",
+        "ticker": "KX-DEMO-B",
+        "seq": 2,
+        "executedAtMs": 1768487403800,
+        "receivedAtMs": 1768487403800,
+        "yesBids": [[70, 5]],
+        "noBids": [[20, 5]]
+      }
+    },
+    {
+      "atMs": 1768487403900,
+      "label": "B high trade cannot revive consumed crossing",
+      "event": {
+        "type": "trade",
+        "id": "TR-B-3",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "seq": 3,
+        "executedAtMs": 1768487403900,
+        "receivedAtMs": 1768487403900,
+        "priceCents": 81
+      }
+    },
+    {
+      "atMs": 1768487404000,
+      "label": "C book",
+      "event": {
+        "type": "book",
+        "id": "BK-C-1",
+        "ticker": "KX-DEMO-C",
+        "seq": 1,
+        "executedAtMs": 1768487404000,
+        "receivedAtMs": 1768487404000,
+        "yesBids": [[79, 10]],
+        "noBids": [[20, 10]]
+      }
+    },
+    {
+      "atMs": 1768487404100,
+      "label": "C low 79 arms",
+      "event": {
+        "type": "trade",
+        "id": "TR-C-1",
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "seq": 1,
+        "executedAtMs": 1768487404100,
+        "receivedAtMs": 1768487404100,
+        "priceCents": 79
+      }
+    },
+    {
+      "atMs": 1768487404200,
+      "label": "C crossing submits an UNKNOWN buy",
+      "event": {
+        "type": "trade",
+        "id": "TR-C-2",
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "seq": 2,
+        "executedAtMs": 1768487404200,
+        "receivedAtMs": 1768487404200,
+        "priceCents": 80
+      }
+    },
+    {
+      "atMs": 1768487405000,
+      "label": "A retry gets a terminal zero fill",
+      "event": {
+        "type": "book",
+        "id": "BK-A-5",
+        "ticker": "KX-DEMO-A",
+        "seq": 5,
+        "executedAtMs": 1768487405000,
+        "receivedAtMs": 1768487405000,
+        "yesBids": [[83, 10]],
+        "noBids": [[20, 10]]
+      }
+    },
+    {
+      "atMs": 1768487405100,
+      "label": "operator pause",
+      "event": {
+        "type": "operator",
+        "id": "OP-1",
+        "action": "PAUSE",
+        "receivedAtMs": 1768487405100
+      }
+    },
+    {
+      "atMs": 1768487405400,
+      "label": "A still waits for exit retry",
+      "event": {
+        "type": "book",
+        "id": "BK-A-6",
+        "ticker": "KX-DEMO-A",
+        "seq": 6,
+        "executedAtMs": 1768487405400,
+        "receivedAtMs": 1768487405400,
+        "yesBids": [[79, 10]],
+        "noBids": [[20, 10]]
+      }
+    },
+    {
+      "atMs": 1768487405500,
+      "label": "D book",
+      "event": {
+        "type": "book",
+        "id": "BK-D-1",
+        "ticker": "KX-DEMO-D",
+        "seq": 1,
+        "executedAtMs": 1768487405500,
+        "receivedAtMs": 1768487405500,
+        "yesBids": [[79, 10]],
+        "noBids": [[20, 10]]
+      }
+    },
+    {
+      "atMs": 1768487405600,
+      "label": "D low 79 arms",
+      "event": {
+        "type": "trade",
+        "id": "TR-D-1",
+        "ticker": "KX-DEMO-D",
+        "gameId": "GAME-DELTA",
+        "seq": 1,
+        "executedAtMs": 1768487405600,
+        "receivedAtMs": 1768487405600,
+        "priceCents": 79
+      }
+    },
+    {
+      "atMs": 1768487405700,
+      "label": "D crossing blocked by EXIT-ONLY",
+      "event": {
+        "type": "trade",
+        "id": "TR-D-2",
+        "ticker": "KX-DEMO-D",
+        "gameId": "GAME-DELTA",
+        "seq": 2,
+        "executedAtMs": 1768487405700,
+        "receivedAtMs": 1768487405700,
+        "priceCents": 80
+      }
+    }
+  ]
+}

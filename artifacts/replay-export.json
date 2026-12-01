@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": 1,
+  "scenario": "demo-partial-exit-unknown-entry",
+  "generatedAtMs": 1768487405700,
+  "view": {
+    "generatedAtMs": 1768487405700,
+    "simulated": true,
+    "mode": "EXIT_ONLY",
+    "riskHalted": false,
+    "recoveryRequired": false,
+    "dayUtc": "2026-01-15",
+    "filledBuysToday": 1,
+    "maxFilledBuysPerDay": 100,
+    "maxContractSlots": 20,
+    "cash": {
+      "totalCents": 49745,
+      "reservedCents": 486,
+      "freeCents": 49259
+    },
+    "heldQty": 3,
+    "stopReferenceCents": 79,
+    "exitState": "LATCHED",
+    "positions": [
+      {
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "heldQty": 3,
+        "costBasisCents": 243,
+        "stopReferenceCents": 79,
+        "stopLatched": true,
+        "exitState": "LATCHED",
+        "sellRetryAtMs": 1768487407000,
+        "openedAtMs": 1768487400200
+      }
+    ],
+    "entryBlockReasons": [
+      {
+        "ticker": "KX-DEMO-B",
+        "reason": "ASK_ABOVE_LIMIT",
+        "atMs": 1768487403700
+      },
+      {
+        "ticker": "KX-DEMO-D",
+        "reason": "MODE_NOT_LIVE",
+        "atMs": 1768487405700
+      }
+    ],
+    "lastCommands": [
+      {
+        "atMs": 1768487400200,
+        "type": "SUBMIT_BUY",
+        "message": "Submit guarded IOC BUY 6 KX-DEMO-A @<=80c; reserve 486c.",
+        "ticker": "KX-DEMO-A",
+        "orderId": "ORD-0001"
+      },
+      {
+        "atMs": 1768487401000,
+        "type": "SUBMIT_SELL",
+        "message": "Submit latched IOC SELL 6 KX-DEMO-A @>=76c.",
+        "ticker": "KX-DEMO-A",
+        "orderId": "ORD-0002"
+      },
+      {
+        "atMs": 1768487403000,
+        "type": "SUBMIT_SELL",
+        "message": "Submit latched IOC SELL 4 KX-DEMO-A @>=82c.",
+        "ticker": "KX-DEMO-A",
+        "orderId": "ORD-0003"
+      },
+      {
+        "atMs": 1768487404200,
+        "type": "SUBMIT_BUY",
+        "message": "Submit guarded IOC BUY 6 KX-DEMO-C @<=80c; reserve 486c.",
+        "ticker": "KX-DEMO-C",
+        "orderId": "ORD-0004"
+      },
+      {
+        "atMs": 1768487405000,
+        "type": "SUBMIT_SELL",
+        "message": "Submit latched IOC SELL 3 KX-DEMO-A @>=81c.",
+        "ticker": "KX-DEMO-A",
+        "orderId": "ORD-0005"
+      },
+      {
+        "atMs": 1768487405100,
+        "type": "RECONCILE_ORDER",
+        "message": "Reconcile ORD-0004 (PAUSE); reservations retained until confirmation.",
+        "ticker": "KX-DEMO-C",
+        "orderId": "ORD-0004"
+      }
+    ]
+  },
+  "state": {
+    "schemaVersion": 1,
+    "config": {
+      "openingCashCents": 50000,
+      "openingEquityCents": 50000,
+      "maxBuyDebitCents": 500,
+      "lossHaltCents": 2500,
+      "totalExposureCapCents": 10000,
+      "perGameExposureCapCents": 1000,
+      "maxContractSlots": 20,
+      "maxFilledBuyOrdersPerDay": 100,
+      "armWindowMs": 60000,
+      "cooldownMs": 60000,
+      "maxTradeAgeMs": 2000,
+      "maxBookAgeMs": 2000,
+      "feeCentsPerContract": 1,
+      "dailyGrossSpendCapCents": 10000,
+      "exitRetryDelayMs": 2000
+    },
+    "mode": "EXIT_ONLY",
+    "riskHalted": false,
+    "recoveryRequired": false,
+    "day": {
+      "dayUtc": "2026-01-15",
+      "filledBuysToday": 1,
+      "grossBuySpendTodayCents": 486
+    },
+    "baselines": {
+      "D_cents": 50000,
+      "E0_cents": 50000
+    },
+    "cashCents": 49745,
+    "externalNetFlowCents": 0,
+    "netLiquidationCents": null,
+    "contracts": {
+      "KX-DEMO-A": {
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "label": "Alpha daily"
+      },
+      "KX-DEMO-B": {
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "label": "Beta daily"
+      },
+      "KX-DEMO-C": {
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "label": "Gamma daily"
+      },
+      "KX-DEMO-D": {
+        "ticker": "KX-DEMO-D",
+        "gameId": "GAME-DELTA",
+        "label": "Delta daily"
+      }
+    },
+    "books": {
+      "KX-DEMO-A": {
+        "id": "BK-A-6",
+        "ticker": "KX-DEMO-A",
+        "seq": 6,
+        "executedAtMs": 1768487405400,
+        "receivedAtMs": 1768487405400,
+        "yesBids": [
+          [
+            79,
+            10
+          ]
+        ],
+        "noBids": [
+          [
+            20,
+            10
+          ]
+        ]
+      },
+      "KX-DEMO-B": {
+        "id": "BK-B-2",
+        "ticker": "KX-DEMO-B",
+        "seq": 2,
+        "executedAtMs": 1768487403800,
+        "receivedAtMs": 1768487403800,
+        "yesBids": [
+          [
+            70,
+            5
+          ]
+        ],
+        "noBids": [
+          [
+            20,
+            5
+          ]
+        ]
+      },
+      "KX-DEMO-C": {
+        "id": "BK-C-1",
+        "ticker": "KX-DEMO-C",
+        "seq": 1,
+        "executedAtMs": 1768487404000,
+        "receivedAtMs": 1768487404000,
+        "yesBids": [
+          [
+            79,
+            10
+          ]
+        ],
+        "noBids": [
+          [
+            20,
+            10
+          ]
+        ]
+      },
+      "KX-DEMO-D": {
+        "id": "BK-D-1",
+        "ticker": "KX-DEMO-D",
+        "seq": 1,
+        "executedAtMs": 1768487405500,
+        "receivedAtMs": 1768487405500,
+        "yesBids": [
+          [
+            79,
+            10
+          ]
+        ],
+        "noBids": [
+          [
+            20,
+            10
+          ]
+        ]
+      }
+    },
+    "streams": {
+      "book:KX-DEMO-A": {
+        "lastSeq": 6,
+        "lastExecutedAtMs": 1768487405400,
+        "lastId": "BK-A-6"
+      },
+      "trade:KX-DEMO-A": {
+        "lastSeq": 2,
+        "lastExecutedAtMs": 1768487400200,
+        "lastId": "TR-A-2"
+      },
+      "book:KX-DEMO-B": {
+        "lastSeq": 2,
+        "lastExecutedAtMs": 1768487403800,
+        "lastId": "BK-B-2"
+      },
+      "trade:KX-DEMO-B": {
+        "lastSeq": 3,
+        "lastExecutedAtMs": 1768487403900,
+        "lastId": "TR-B-3"
+      },
+      "book:KX-DEMO-C": {
+        "lastSeq": 1,
+        "lastExecutedAtMs": 1768487404000,
+        "lastId": "BK-C-1"
+      },
+      "trade:KX-DEMO-C": {
+        "lastSeq": 2,
+        "lastExecutedAtMs": 1768487404200,
+        "lastId": "TR-C-2"
+      },
+      "book:KX-DEMO-D": {
+        "lastSeq": 1,
+        "lastExecutedAtMs": 1768487405500,
+        "lastId": "BK-D-1"
+      },
+      "trade:KX-DEMO-D": {
+        "lastSeq": 2,
+        "lastExecutedAtMs": 1768487405700,
+        "lastId": "TR-D-2"
+      }
+    },
+    "lastPrices": {
+      "KX-DEMO-A": 80,
+      "KX-DEMO-B": 81,
+      "KX-DEMO-C": 80,
+      "KX-DEMO-D": 80
+    },
+    "arms": {},
+    "cooldowns": {
+      "KX-DEMO-B": 1768487463700,
+      "KX-DEMO-D": 1768487465700
+    },
+    "orders": {
+      "ORD-0001": {
+        "intentId": "INT-0001",
+        "orderId": "ORD-0001",
+        "side": "BUY",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "qty": 6,
+        "limitPriceCents": 80,
+        "reservedCents": 0,
+        "status": "TERMINAL",
+        "filledQty": 6,
+        "filledCostCents": 480,
+        "filledFeeCents": 6,
+        "fillIds": [
+          "ORD-0001-F1"
+        ],
+        "pendingSlot": false,
+        "createdAtMs": 1768487400200,
+        "entryBook": {
+          "id": "BK-A-1",
+          "ticker": "KX-DEMO-A",
+          "seq": 1,
+          "executedAtMs": 1768487400000,
+          "receivedAtMs": 1768487400000,
+          "yesBids": [
+            [
+              79,
+              10
+            ]
+          ],
+          "noBids": [
+            [
+              20,
+              10
+            ]
+          ]
+        },
+        "bEntryCents": 79,
+        "lastOutcome": "TERMINAL"
+      },
+      "ORD-0002": {
+        "intentId": "INT-0002",
+        "orderId": "ORD-0002",
+        "side": "SELL",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "qty": 6,
+        "limitPriceCents": 76,
+        "reservedCents": 0,
+        "status": "TERMINAL",
+        "filledQty": 2,
+        "filledCostCents": 152,
+        "filledFeeCents": 2,
+        "fillIds": [
+          "ORD-0002-F1"
+        ],
+        "pendingSlot": false,
+        "createdAtMs": 1768487401000,
+        "lastOutcome": "TERMINAL"
+      },
+      "ORD-0003": {
+        "intentId": "INT-0003",
+        "orderId": "ORD-0003",
+        "side": "SELL",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "qty": 4,
+        "limitPriceCents": 82,
+        "reservedCents": 0,
+        "status": "TERMINAL",
+        "filledQty": 1,
+        "filledCostCents": 82,
+        "filledFeeCents": 1,
+        "fillIds": [
+          "ORD-0003-F1"
+        ],
+        "pendingSlot": false,
+        "createdAtMs": 1768487403000,
+        "lastOutcome": "TERMINAL"
+      },
+      "ORD-0004": {
+        "intentId": "INT-0004",
+        "orderId": "ORD-0004",
+        "side": "BUY",
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "qty": 6,
+        "limitPriceCents": 80,
+        "reservedCents": 486,
+        "status": "UNKNOWN",
+        "filledQty": 0,
+        "filledCostCents": 0,
+        "filledFeeCents": 0,
+        "fillIds": [],
+        "pendingSlot": true,
+        "createdAtMs": 1768487404200,
+        "entryBook": {
+          "id": "BK-C-1",
+          "ticker": "KX-DEMO-C",
+          "seq": 1,
+          "executedAtMs": 1768487404000,
+          "receivedAtMs": 1768487404000,
+          "yesBids": [
+            [
+              79,
+              10
+            ]
+          ],
+          "noBids": [
+            [
+              20,
+              10
+            ]
+          ]
+        },
+        "lastOutcome": "SCRIPTED_SUBMISSION_UNKNOWN",
+        "cancelRequested": true
+      },
+      "ORD-0005": {
+        "intentId": "INT-0005",
+        "orderId": "ORD-0005",
+        "side": "SELL",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "qty": 3,
+        "limitPriceCents": 81,
+        "reservedCents": 0,
+        "status": "TERMINAL",
+        "filledQty": 0,
+        "filledCostCents": 0,
+        "filledFeeCents": 0,
+        "fillIds": [],
+        "pendingSlot": false,
+        "createdAtMs": 1768487405000,
+        "lastOutcome": "ZERO_FILL_AFTER_REBOUND"
+      }
+    },
+    "positions": {
+      "KX-DEMO-A": {
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "qty": 3,
+        "costBasisCents": 243,
+        "entryFeeCents": 6,
+        "bEntryCents": 79,
+        "stopLatched": true,
+        "exitState": "LATCHED",
+        "openedAtMs": 1768487400200,
+        "entryBook": {
+          "id": "BK-A-1",
+          "ticker": "KX-DEMO-A",
+          "seq": 1,
+          "executedAtMs": 1768487400000,
+          "receivedAtMs": 1768487400000,
+          "yesBids": [
+            [
+              79,
+              10
+            ]
+          ],
+          "noBids": [
+            [
+              20,
+              10
+            ]
+          ]
+        },
+        "sellRetryAtMs": 1768487407000
+      }
+    },
+    "seenTradeIds": {
+      "TR-A-1": true,
+      "TR-A-2": true,
+      "TR-B-1": true,
+      "TR-B-2": true,
+      "TR-B-3": true,
+      "TR-C-1": true,
+      "TR-C-2": true,
+      "TR-D-1": true,
+      "TR-D-2": true
+    },
+    "seenBookIds": {
+      "BK-A-1": true,
+      "BK-A-2": true,
+      "BK-A-3": true,
+      "BK-A-4": true,
+      "BK-B-1": true,
+      "BK-B-2": true,
+      "BK-C-1": true,
+      "BK-A-5": true,
+      "BK-A-6": true,
+      "BK-D-1": true
+    },
+    "seenFillIds": {
+      "ORD-0001-F1": true,
+      "ORD-0002-F1": true,
+      "ORD-0003-F1": true
+    },
+    "audit": [
+      {
+        "seq": 1,
+        "atMs": 1768487400000,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-A-1 accepted for KX-DEMO-A.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "seq": 1,
+          "executedAtMs": 1768487400000
+        }
+      },
+      {
+        "seq": 2,
+        "atMs": 1768487400100,
+        "kind": "EVENT",
+        "code": "TRADE_ACCEPTED",
+        "message": "Trade TR-A-1 KX-DEMO-A @79c seq 1.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "priceCents": 79,
+          "seq": 1,
+          "executedAtMs": 1768487400100
+        }
+      },
+      {
+        "seq": 3,
+        "atMs": 1768487400100,
+        "kind": "DECISION",
+        "code": "SIGNAL_ARMED",
+        "message": "Armed KX-DEMO-A for 60000ms from 1768487400100 at 79c.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "executedAtMs": 1768487400100,
+          "priceCents": 79
+        }
+      },
+      {
+        "seq": 4,
+        "atMs": 1768487400200,
+        "kind": "EVENT",
+        "code": "TRADE_ACCEPTED",
+        "message": "Trade TR-A-2 KX-DEMO-A @80c seq 2.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "priceCents": 80,
+          "seq": 2,
+          "executedAtMs": 1768487400200
+        }
+      },
+      {
+        "seq": 5,
+        "atMs": 1768487400200,
+        "kind": "DECISION",
+        "code": "SIGNAL_CONSUMED",
+        "message": "Crossing 79c -> 80c consumed the arm for KX-DEMO-A.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "previousPrice": 79,
+          "priceCents": 80,
+          "executedAtMs": 1768487400200
+        }
+      },
+      {
+        "seq": 6,
+        "atMs": 1768487400200,
+        "kind": "COMMAND",
+        "code": "SUBMIT_BUY",
+        "message": "Submit guarded IOC BUY 6 KX-DEMO-A @<=80c; reserve 486c.",
+        "ticker": "KX-DEMO-A",
+        "orderId": "ORD-0001",
+        "data": {
+          "type": "SUBMIT_BUY",
+          "commandId": "CMD-0001",
+          "qty": 6,
+          "limitPriceCents": 80
+        }
+      },
+      {
+        "seq": 7,
+        "atMs": 1768487400200,
+        "kind": "DECISION",
+        "code": "BUY_COUNTED",
+        "message": "First positive fill counts ORD-0001 once; filled buys today 1.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0001"
+      },
+      {
+        "seq": 8,
+        "atMs": 1768487400200,
+        "kind": "EVENT",
+        "code": "BUY_FILL_APPLIED",
+        "message": "Buy fill ORD-0001-F1: 6@80c fee 6c.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0001",
+        "data": {
+          "fillId": "ORD-0001-F1",
+          "qty": 6,
+          "priceCents": 80,
+          "feeCents": 6
+        }
+      },
+      {
+        "seq": 9,
+        "atMs": 1768487400200,
+        "kind": "DECISION",
+        "code": "BUY_TERMINAL",
+        "message": "Order ORD-0001 terminal after 6 filled; remaining reservation 0c released.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0001",
+        "data": {
+          "releasedReservationCents": 0,
+          "filledQty": 6
+        }
+      },
+      {
+        "seq": 10,
+        "atMs": 1768487400200,
+        "kind": "DECISION",
+        "code": "ORDER_TERMINAL",
+        "message": "Order ORD-0001 terminal: TERMINAL.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0001"
+      },
+      {
+        "seq": 11,
+        "atMs": 1768487401000,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-A-2 accepted for KX-DEMO-A.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "seq": 2,
+          "executedAtMs": 1768487401000
+        }
+      },
+      {
+        "seq": 12,
+        "atMs": 1768487401000,
+        "kind": "DECISION",
+        "code": "EXIT_TRIGGERED",
+        "message": "B(6) 78 < B_entry 79; stop latched for KX-DEMO-A.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "bEntryCents": 79,
+          "bNow": 78,
+          "qty": 6
+        }
+      },
+      {
+        "seq": 13,
+        "atMs": 1768487401000,
+        "kind": "COMMAND",
+        "code": "SUBMIT_SELL",
+        "message": "Submit latched IOC SELL 6 KX-DEMO-A @>=76c.",
+        "ticker": "KX-DEMO-A",
+        "orderId": "ORD-0002",
+        "data": {
+          "type": "SUBMIT_SELL",
+          "commandId": "CMD-0002",
+          "qty": 6,
+          "limitPriceCents": 76
+        }
+      },
+      {
+        "seq": 14,
+        "atMs": 1768487401000,
+        "kind": "EVENT",
+        "code": "SELL_FILL_APPLIED",
+        "message": "Sell fill ORD-0002-F1: 2@76c fee 2c.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0002",
+        "data": {
+          "fillId": "ORD-0002-F1",
+          "qty": 2,
+          "priceCents": 76,
+          "feeCents": 2
+        }
+      },
+      {
+        "seq": 15,
+        "atMs": 1768487401000,
+        "kind": "DECISION",
+        "code": "SELL_TERMINAL_PARTIAL",
+        "message": "Sell order ORD-0002 terminal; 4 remain latched; retry after 1768487403000.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0002",
+        "data": {
+          "remainingQty": 4,
+          "retryAtMs": 1768487403000
+        }
+      },
+      {
+        "seq": 16,
+        "atMs": 1768487401000,
+        "kind": "DECISION",
+        "code": "ORDER_TERMINAL",
+        "message": "Order ORD-0002 terminal: TERMINAL.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0002"
+      },
+      {
+        "seq": 17,
+        "atMs": 1768487401500,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-A-3 accepted for KX-DEMO-A.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "seq": 3,
+          "executedAtMs": 1768487401500
+        }
+      },
+      {
+        "seq": 18,
+        "atMs": 1768487401500,
+        "kind": "DECISION",
+        "code": "EXIT_RETRY_WAIT",
+        "message": "Exit retry for KX-DEMO-A waits until 1768487403000.",
+        "ticker": "KX-DEMO-A",
+        "data": {
+          "now": 1768487401500,
+          "retryAtMs": 1768487403000
+        }
+      },
+      {
+        "seq": 19,
+        "atMs": 1768487403000,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-A-4 accepted for KX-DEMO-A.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "seq": 4,
+          "executedAtMs": 1768487403000
+        }
+      },
+      {
+        "seq": 20,
+        "atMs": 1768487403000,
+        "kind": "COMMAND",
+        "code": "SUBMIT_SELL",
+        "message": "Submit latched IOC SELL 4 KX-DEMO-A @>=82c.",
+        "ticker": "KX-DEMO-A",
+        "orderId": "ORD-0003",
+        "data": {
+          "type": "SUBMIT_SELL",
+          "commandId": "CMD-0003",
+          "qty": 4,
+          "limitPriceCents": 82
+        }
+      },
+      {
+        "seq": 21,
+        "atMs": 1768487403000,
+        "kind": "EVENT",
+        "code": "SELL_FILL_APPLIED",
+        "message": "Sell fill ORD-0003-F1: 1@82c fee 1c.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0003",
+        "data": {
+          "fillId": "ORD-0003-F1",
+          "qty": 1,
+          "priceCents": 82,
+          "feeCents": 1
+        }
+      },
+      {
+        "seq": 22,
+        "atMs": 1768487403000,
+        "kind": "DECISION",
+        "code": "SELL_TERMINAL_PARTIAL",
+        "message": "Sell order ORD-0003 terminal; 3 remain latched; retry after 1768487405000.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0003",
+        "data": {
+          "remainingQty": 3,
+          "retryAtMs": 1768487405000
+        }
+      },
+      {
+        "seq": 23,
+        "atMs": 1768487403000,
+        "kind": "DECISION",
+        "code": "ORDER_TERMINAL",
+        "message": "Order ORD-0003 terminal: TERMINAL.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0003"
+      },
+      {
+        "seq": 24,
+        "atMs": 1768487403500,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-B-1 accepted for KX-DEMO-B.",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "data": {
+          "seq": 1,
+          "executedAtMs": 1768487403500
+        }
+      },
+      {
+        "seq": 25,
+        "atMs": 1768487403600,
+        "kind": "EVENT",
+        "code": "TRADE_ACCEPTED",
+        "message": "Trade TR-B-1 KX-DEMO-B @79c seq 1.",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "data": {
+          "priceCents": 79,
+          "seq": 1,
+          "executedAtMs": 1768487403600
+        }
+      },
+      {
+        "seq": 26,
+        "atMs": 1768487403600,
+        "kind": "DECISION",
+        "code": "SIGNAL_ARMED",
+        "message": "Armed KX-DEMO-B for 60000ms from 1768487403600 at 79c.",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "data": {
+          "executedAtMs": 1768487403600,
+          "priceCents": 79
+        }
+      },
+      {
+        "seq": 27,
+        "atMs": 1768487403700,
+        "kind": "EVENT",
+        "code": "TRADE_ACCEPTED",
+        "message": "Trade TR-B-2 KX-DEMO-B @80c seq 2.",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "data": {
+          "priceCents": 80,
+          "seq": 2,
+          "executedAtMs": 1768487403700
+        }
+      },
+      {
+        "seq": 28,
+        "atMs": 1768487403700,
+        "kind": "DECISION",
+        "code": "SIGNAL_CONSUMED",
+        "message": "Crossing 79c -> 80c consumed the arm for KX-DEMO-B.",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "data": {
+          "previousPrice": 79,
+          "priceCents": 80,
+          "executedAtMs": 1768487403700
+        }
+      },
+      {
+        "seq": 29,
+        "atMs": 1768487403700,
+        "kind": "DECISION",
+        "code": "ENTRY_BLOCK",
+        "message": "Entry skipped: ASK_ABOVE_LIMIT. Cooldown started.",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "data": {
+          "reason": "ASK_ABOVE_LIMIT",
+          "cooldownUntil": 1768487463700
+        }
+      },
+      {
+        "seq": 30,
+        "atMs": 1768487403800,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-B-2 accepted for KX-DEMO-B.",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "data": {
+          "seq": 2,
+          "executedAtMs": 1768487403800
+        }
+      },
+      {
+        "seq": 31,
+        "atMs": 1768487403900,
+        "kind": "EVENT",
+        "code": "TRADE_ACCEPTED",
+        "message": "Trade TR-B-3 KX-DEMO-B @81c seq 3.",
+        "ticker": "KX-DEMO-B",
+        "gameId": "GAME-BETA",
+        "data": {
+          "priceCents": 81,
+          "seq": 3,
+          "executedAtMs": 1768487403900
+        }
+      },
+      {
+        "seq": 32,
+        "atMs": 1768487404000,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-C-1 accepted for KX-DEMO-C.",
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "data": {
+          "seq": 1,
+          "executedAtMs": 1768487404000
+        }
+      },
+      {
+        "seq": 33,
+        "atMs": 1768487404100,
+        "kind": "EVENT",
+        "code": "TRADE_ACCEPTED",
+        "message": "Trade TR-C-1 KX-DEMO-C @79c seq 1.",
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "data": {
+          "priceCents": 79,
+          "seq": 1,
+          "executedAtMs": 1768487404100
+        }
+      },
+      {
+        "seq": 34,
+        "atMs": 1768487404100,
+        "kind": "DECISION",
+        "code": "SIGNAL_ARMED",
+        "message": "Armed KX-DEMO-C for 60000ms from 1768487404100 at 79c.",
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "data": {
+          "executedAtMs": 1768487404100,
+          "priceCents": 79
+        }
+      },
+      {
+        "seq": 35,
+        "atMs": 1768487404200,
+        "kind": "EVENT",
+        "code": "TRADE_ACCEPTED",
+        "message": "Trade TR-C-2 KX-DEMO-C @80c seq 2.",
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "data": {
+          "priceCents": 80,
+          "seq": 2,
+          "executedAtMs": 1768487404200
+        }
+      },
+      {
+        "seq": 36,
+        "atMs": 1768487404200,
+        "kind": "DECISION",
+        "code": "SIGNAL_CONSUMED",
+        "message": "Crossing 79c -> 80c consumed the arm for KX-DEMO-C.",
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "data": {
+          "previousPrice": 79,
+          "priceCents": 80,
+          "executedAtMs": 1768487404200
+        }
+      },
+      {
+        "seq": 37,
+        "atMs": 1768487404200,
+        "kind": "COMMAND",
+        "code": "SUBMIT_BUY",
+        "message": "Submit guarded IOC BUY 6 KX-DEMO-C @<=80c; reserve 486c.",
+        "ticker": "KX-DEMO-C",
+        "orderId": "ORD-0004",
+        "data": {
+          "type": "SUBMIT_BUY",
+          "commandId": "CMD-0004",
+          "qty": 6,
+          "limitPriceCents": 80
+        }
+      },
+      {
+        "seq": 38,
+        "atMs": 1768487404200,
+        "kind": "DECISION",
+        "code": "ORDER_UNKNOWN",
+        "message": "Order ORD-0004 is UNKNOWN; reservations and obligations retained.",
+        "ticker": "KX-DEMO-C",
+        "gameId": "GAME-GAMMA",
+        "orderId": "ORD-0004",
+        "data": {
+          "reason": "SCRIPTED_SUBMISSION_UNKNOWN",
+          "reservationCents": 486
+        }
+      },
+      {
+        "seq": 39,
+        "atMs": 1768487405000,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-A-5 accepted for KX-DEMO-A.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "seq": 5,
+          "executedAtMs": 1768487405000
+        }
+      },
+      {
+        "seq": 40,
+        "atMs": 1768487405000,
+        "kind": "COMMAND",
+        "code": "SUBMIT_SELL",
+        "message": "Submit latched IOC SELL 3 KX-DEMO-A @>=81c.",
+        "ticker": "KX-DEMO-A",
+        "orderId": "ORD-0005",
+        "data": {
+          "type": "SUBMIT_SELL",
+          "commandId": "CMD-0005",
+          "qty": 3,
+          "limitPriceCents": 81
+        }
+      },
+      {
+        "seq": 41,
+        "atMs": 1768487405000,
+        "kind": "DECISION",
+        "code": "SELL_TERMINAL_PARTIAL",
+        "message": "Sell order ORD-0005 terminal; 3 remain latched; retry after 1768487407000.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0005",
+        "data": {
+          "remainingQty": 3,
+          "retryAtMs": 1768487407000
+        }
+      },
+      {
+        "seq": 42,
+        "atMs": 1768487405000,
+        "kind": "DECISION",
+        "code": "ORDER_TERMINAL",
+        "message": "Order ORD-0005 terminal: ZERO_FILL_AFTER_REBOUND.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "orderId": "ORD-0005"
+      },
+      {
+        "seq": 43,
+        "atMs": 1768487405100,
+        "kind": "COMMAND",
+        "code": "RECONCILE_ORDER",
+        "message": "Reconcile ORD-0004 (PAUSE); reservations retained until confirmation.",
+        "ticker": "KX-DEMO-C",
+        "orderId": "ORD-0004",
+        "data": {
+          "type": "RECONCILE_ORDER",
+          "commandId": "CMD-0006",
+          "reason": "PAUSE"
+        }
+      },
+      {
+        "seq": 44,
+        "atMs": 1768487405100,
+        "kind": "DECISION",
+        "code": "MODE_EXIT_ONLY",
+        "message": "PAUSE moved LIVE to EXIT-ONLY and requested cancellation/reconciliation of pending buys.",
+        "data": {
+          "action": "PAUSE",
+          "modeBefore": "LIVE",
+          "modeAfter": "EXIT_ONLY"
+        }
+      },
+      {
+        "seq": 45,
+        "atMs": 1768487405400,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-A-6 accepted for KX-DEMO-A.",
+        "ticker": "KX-DEMO-A",
+        "gameId": "GAME-ALPHA",
+        "data": {
+          "seq": 6,
+          "executedAtMs": 1768487405400
+        }
+      },
+      {
+        "seq": 46,
+        "atMs": 1768487405400,
+        "kind": "DECISION",
+        "code": "EXIT_RETRY_WAIT",
+        "message": "Exit retry for KX-DEMO-A waits until 1768487407000.",
+        "ticker": "KX-DEMO-A",
+        "data": {
+          "now": 1768487405400,
+          "retryAtMs": 1768487407000
+        }
+      },
+      {
+        "seq": 47,
+        "atMs": 1768487405500,
+        "kind": "EVENT",
+        "code": "BOOK_ACCEPTED",
+        "message": "Book BK-D-1 accepted for KX-DEMO-D.",
+        "ticker": "KX-DEMO-D",
+        "gameId": "GAME-DELTA",
+        "data": {
+          "seq": 1,
+          "executedAtMs": 1768487405500
+        }
+      },
+      {
+        "seq": 48,
+        "atMs": 1768487405600,
+        "kind": "EVENT",
+        "code": "TRADE_ACCEPTED",
+        "message": "Trade TR-D-1 KX-DEMO-D @79c seq 1.",
+        "ticker": "KX-DEMO-D",
+        "gameId": "GAME-DELTA",
+        "data": {
+          "priceCents": 79,
+          "seq": 1,
+          "executedAtMs": 1768487405600
+        }
+      },
+      {
+        "seq": 49,
+        "atMs": 1768487405600,
+        "kind": "DECISION",
+        "code": "SIGNAL_ARMED",
+        "message": "Armed KX-DEMO-D for 60000ms from 1768487405600 at 79c.",
+        "ticker": "KX-DEMO-D",
+        "gameId": "GAME-DELTA",
+        "data": {
+          "executedAtMs": 1768487405600,
+          "priceCents": 79
+        }
+      },
+      {
+        "seq": 50,
+        "atMs": 1768487405700,
+        "kind": "EVENT",
+        "code": "TRADE_ACCEPTED",
+        "message": "Trade TR-D-2 KX-DEMO-D @80c seq 2.",
+        "ticker": "KX-DEMO-D",
+        "gameId": "GAME-DELTA",
+        "data": {
+          "priceCents": 80,
+          "seq": 2,
+          "executedAtMs": 1768487405700
+        }
+      },
+      {
+        "seq": 51,
+        "atMs": 1768487405700,
+        "kind": "DECISION",
+        "code": "SIGNAL_CONSUMED",
+        "message": "Crossing 79c -> 80c consumed the arm for KX-DEMO-D.",
+        "ticker": "KX-DEMO-D",
+        "gameId": "GAME-DELTA",
+        "data": {
+          "previousPrice": 79,
+          "priceCents": 80,
+          "executedAtMs": 1768487405700
+        }
+      },
+      {
+        "seq": 52,
+        "atMs": 1768487405700,
+        "kind": "DECISION",
+        "code": "ENTRY_BLOCK",
+        "message": "Entry skipped: MODE_NOT_LIVE. Cooldown started.",
+        "ticker": "KX-DEMO-D",
+        "gameId": "GAME-DELTA",
+        "data": {
+          "reason": "MODE_NOT_LIVE",
+          "cooldownUntil": 1768487465700
+        }
+      }
+    ],
+    "next": {
+      "order": 6,
+      "intent": 6,
+      "command": 7,
+      "audit": 53,
+      "fill": 1
+    },
+    "lastNowMs": 1768487405700
+  },
+  "summary": {
+    "events": 22,
+    "commands": 6,
+    "entryBlocks": 2
+  }
+}
